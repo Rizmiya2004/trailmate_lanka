@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "399341040639",
+    "project_id": "trailmate-lanka-877b7",
+    "storage_bucket": "trailmate-lanka-877b7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:399341040639:android:fefc6bfe71302141e1adca",
+        "android_client_info": {
+          "package_name": "com.e192531.trailmate_lanka"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAEQkVh-H-RybZVTQrqm4FBs17YfOitek"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
