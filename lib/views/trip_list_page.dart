@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../controllers/trip_controller.dart';
 import '../models/trip.dart';
 import 'trip_form_page.dart';
+import 'trip_detail_page.dart';
 
 class TripListPage extends StatefulWidget {
   const TripListPage({super.key});
@@ -69,6 +70,10 @@ class _TripListPageState extends State<TripListPage> {
           '${trip.destination}\n'
           '${trip.startDate} to ${trip.endDate}\n'
           'Budget: LKR $budgetText$syncNote',
+        ),
+                onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => TripDetailPage(trip: trip)),
         ),
         isThreeLine: true,
         trailing: Wrap(

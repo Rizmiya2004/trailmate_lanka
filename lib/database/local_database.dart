@@ -27,24 +27,57 @@ class LocalDatabase {
 
     return openDatabase(
       path,
-      version: 1,
-      onCreate: (db, version) async {
-        await db.execute('''
-          CREATE TABLE trips(
-            id TEXT PRIMARY KEY,
-            title TEXT NOT NULL,
-            destination TEXT NOT NULL,
-            startDate TEXT NOT NULL,
-            endDate TEXT NOT NULL,
-            budget REAL NOT NULL,
-            updatedAt INTEGER NOT NULL,
-            isSynced INTEGER NOT NULL,
-            isDeleted INTEGER NOT NULL
-          )
-        ''');
-      },
+      version: 2,
+      onCreate: (db, version) => _createTables(db),
+      onUpgrade: (db, oldVersion, newVersion) => _createTables(db),
     );
   }
+
+  Future<void> _createTables(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS trips(
+        id TEXT PRIMARY KEY,
+        title TEXT NOT NULL,
+        destination TEXT NOT NULL,
+        startDate TEXT NOT NULL,
+        endDate TEXT NOT NULL,
+        budget REAL NOT NULL,
+        updatedAt INTEGER NOT NULL,
+        isSynced INTEGER NOT NULL,
+        isDeleted INTEGER NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS itinerary(
+        id TEXT PRIMARY KEY,
+        tripId TEXT NOT NULL,
+        day INTEGER NOT NULL,
+        title TEXT NOT NULL,
+        notes TEXT NOT NULL,
+        isDone INTEGER NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS expenses(
+        id TEXT PRIMARY KEY,
+        tripId TEXT NOT NULL,
+        title TEXT NOT NULL,
+        category TEXT NOT NULL,
+        amount REAL NOT NULL,
+        date TEXT NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS packing(
+        id TEXT PRIMARY KEY,
+        tripId TEXT NOT NULL,
+        name TEXT NOT NULL,
+        isPacked INTEGER NOT NULL
+      )
+    ''');
+  }
+
+  // ---------- Trips ----------
 
   // CREATE and UPDATE (replaces the row if the id already exists)
   Future<void> saveTrip(Trip trip) async {
@@ -64,9 +97,7 @@ class LocalDatabase {
       where: 'isDeleted = 0',
       orderBy: 'startDate ASC',
     );
-    return rows
-        .map((r) => Trip.fromMap(r['id'] as String, r))
-        .toList();
+    return rows.map((r) => Trip.fromMap(r['id'] as String, r)).toList();
   }
 
   // READ: one trip by id (also finds deleted ones, for sync)
@@ -81,9 +112,7 @@ class LocalDatabase {
   Future<List<Trip>> getUnsyncedTrips() async {
     final db = await database;
     final rows = await db.query('trips', where: 'isSynced = 0');
-    return rows
-        .map((r) => Trip.fromMap(r['id'] as String, r))
-        .toList();
+    return rows.map((r) => Trip.fromMap(r['id'] as String, r)).toList();
   }
 
   // DELETE step 1: hide the trip and remember to delete it online
@@ -101,9 +130,42 @@ class LocalDatabase {
     );
   }
 
-  // DELETE step 2: remove the row for good (after Firebase is updated)
+  // DELETE step 2: remove the trip and its details for good
   Future<void> deletePermanently(String id) async {
     final db = await database;
     await db.delete('trips', where: 'id = ?', whereArgs: [id]);
+    for (final table in ['itinerary', 'expenses', 'packing']) {
+      await db.delete(table, where: 'tripId = ?', whereArgs: [id]);
+    }
+  }
+
+  // ---------- Generic helpers for itinerary, expenses and packing ----------
+
+  Future<List<Map<String, dynamic>>> queryByTrip(
+    String table,
+    String tripId, {
+    String? orderBy,
+  }) async {
+    final db = await database;
+    return db.query(
+      table,
+      where: 'tripId = ?',
+      whereArgs: [tripId],
+      orderBy: orderBy,
+    );
+  }
+
+  Future<void> upsert(String table, Map<String, dynamic> values) async {
+    final db = await database;
+    await db.insert(
+      table,
+      values,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<void> remove(String table, String id) async {
+    final db = await database;
+    await db.delete(table, where: 'id = ?', whereArgs: [id]);
   }
 }
