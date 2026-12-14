@@ -1,0 +1,73 @@
+Launching lib\main.dart on Chrome in debug mode...
+Waiting for connection from debug service on Chrome...          
+lib/controllers/packing_controller.dart:8:9: Error: Type 'PackingRepository' not found.
+  final PackingRepository _repo = PackingRepository();
+        ^^^^^^^^^^^^^^^^^
+lib/controllers/packing_controller.dart:8:9: Error: 'PackingRepository' isn't a type.
+  final PackingRepository _repo = PackingRepository();
+        ^^^^^^^^^^^^^^^^^
+lib/controllers/packing_controller.dart:8:35: Error: Method not found: 'PackingRepository'.
+  final PackingRepository _repo = PackingRepository();
+                                  ^^^^^^^^^^^^^^^^^
+Unhandled exception:
+Unsupported operation: Unsupported invalid type InvalidType(<invalid>) (InvalidType). Encountered while compiling file:///C:/Users/94765/Documents/ClassActivity/trailmate_lanka/lib/controllers/packing_controller.dart, which contains the type: InvalidType(<invalid>).
+#0      LibraryCompiler._typeCompilationError (package:dev_compiler/src/kernel/compiler_new.dart:4494)
+#1      LibraryCompiler._emitType (package:dev_compiler/src/kernel/compiler_new.dart:4459)
+#2      LibraryCompiler._emitCast (package:dev_compiler/src/kernel/compiler_new.dart:8675)
+#3      LibraryCompiler.visitInstanceGet (package:dev_compiler/src/kernel/compiler_new.dart:6210)
+#4      InstanceGet.accept (package:kernel/src/ast/expressions.dart:619)
+#5      LibraryCompiler._visitExpression (package:dev_compiler/src/kernel/compiler_new.dart:5139)
+#6      LibraryCompiler._emitHotReloadChecksConditional (package:dev_compiler/src/kernel/compiler_new.dart:7758)
+#7      LibraryCompiler.visitInstanceGet (package:dev_compiler/src/kernel/compiler_new.dart:6203)
+#8      InstanceGet.accept (package:kernel/src/ast/expressions.dart:619)
+#9      LibraryCompiler._visitExpression (package:dev_compiler/src/kernel/compiler_new.dart:5139)
+#10     LibraryCompiler._emitDynamicInvocation (package:dev_compiler/src/kernel/compiler_new.dart:6783)
+#11     LibraryCompiler.visitDynamicInvocation (package:dev_compiler/src/kernel/compiler_new.dart:6532)
+#12     DynamicInvocation.accept (package:kernel/src/ast/expressions.dart:1741)
+#13     LibraryCompiler._visitExpression (package:dev_compiler/src/kernel/compiler_new.dart:5139)
+#14     LibraryCompiler.visitAwaitExpression (package:dev_compiler/src/kernel/compiler_new.dart:8869)
+#15     AwaitExpression.accept (package:kernel/src/ast/expressions.dart:4940)
+#16     LibraryCompiler._visitExpression (package:dev_compiler/src/kernel/compiler_new.dart:5139)
+#17     LibraryCompiler.visitAsExpression (package:dev_compiler/src/kernel/compiler_new.dart:8601)
+#18     AsExpression.accept (package:kernel/src/ast/expressions.dart:4008)
+#19     LibraryCompiler._visitExpression (package:dev_compiler/src/kernel/compiler_new.dart:5139)
+#20     LibraryCompiler.visitInstanceSet (package:dev_compiler/src/kernel/compiler_new.dart:6295)
+#21     InstanceSet.accept (package:kernel/src/ast/expressions.dart:942)
+#22     LibraryCompiler._visitExpression (package:dev_compiler/src/kernel/compiler_new.dart:5139)
+#23     LibraryCompiler.visitExpressionStatement (package:dev_compiler/src/kernel/compiler_new.dart:5227)
+#24     ExpressionStatement.accept (package:kernel/src/ast/statements.dart:50)
+#25     LibraryCompiler._visitStatement (package:dev_compiler/src/kernel/compiler_new.dart:5036)
+#26     MappedIterable.elementAt (dart:_internal/iterable.dart:403)
+#27     ListIterator.moveNext (dart:_internal/iterable.dart:372)
+#28     new _GrowableList._ofEfficientLengthIterable (dart:core-patch/growable_array.dart:194)
+#29     new _GrowableList.of (dart:core-patch/growable_array.dart:154)
+#30     new List.of (dart:core-patch/array_patch.dart:39)
+#31     ListIterable.toList (dart:_internal/iterable.dart:224)
+#32     LibraryCompiler.visitBlock (package:dev_compiler/src/kernel/compiler_new.dart:5249)
+#33     Block.accept (package:kernel/src/ast/statements.dart:106)
+#34     LibraryCompiler._visitStatement (package:dev_compiler/src/kernel/compiler_new.dart:5036)
+#35     LibraryCompiler._emitFunctionScopedBody (package:dev_compiler/src/kernel/compiler_new.dart:5073)
+#36     LibraryCompiler._emitFunction.<anonymous closure> (package:dev_compiler/src/kernel/compiler_new.dart:4681)
+#37     LibraryCompiler._withLetScope (package:dev_compiler/src/kernel/compiler_new.dart:3676)
+#38     LibraryCompiler._withCurrentFunction (package:dev_compiler/src/kernel/compiler_new.dart:4855)
+#39     LibraryCompiler._emitFunction (package:dev_compiler/src/kernel/compiler_new.dart:4673)
+#40     LibraryCompiler._emitMethodDeclaration.<anonymous closure> (package:dev_compiler/src/kernel/compiler_new.dart:2943)
+#41     LibraryCompiler._withMethodDeclarationContext (package:dev_compiler/src/kernel/compiler_new.dart:4880)
+#42     LibraryCompiler._emitMethodDeclaration (package:dev_compiler/src/kernel/compiler_new.dart:2941)
+#43     LibraryCompiler._emitClassProperties (package:dev_compiler/src/kernel/compiler_new.dart:2882)
+#44     LibraryCompiler._emitClassDeclaration (package:dev_compiler/src/kernel/compiler_new.dart:1490)
+#45     LibraryCompiler._emitClass (package:dev_compiler/src/kernel/compiler_new.dart:1428)
+#46     List.forEach (dart:core-patch/growable_array.dart:428)
+#47     LibraryCompiler._emitLibrary (package:dev_compiler/src/kernel/compiler_new.dart:1350)
+#48     LibraryCompiler.emitLibrary (package:dev_compiler/src/kernel/compiler_new.dart:964)
+#49     LibraryBundleCompiler.emitModule (package:dev_compiler/src/kernel/compiler_new.dart:166)
+#50     IncrementalJavaScriptBundler.compile (package:frontend_server/src/javascript_bundle.dart:366)
+#51     FrontendCompiler.writeJavaScriptBundle (package:frontend_server/frontend_server.dart:1127)
+<asynchronous suspension>
+#52     FrontendCompiler.compile (package:frontend_server/frontend_server.dart:904)
+<asynchronous suspension>
+#53     listenAndCompile.<anonymous closure> (package:frontend_server/frontend_server.dart:1702)
+<asynchronous suspension>
+The Dart compiler exited unexpectedly.
+Waiting for connection from debug service on Chrome...             19.6s
+Failed to compile application.
