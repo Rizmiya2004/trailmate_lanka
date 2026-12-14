@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/trip.dart';
+import 'expense_page.dart';
 import 'itinerary_page.dart';
 
 class TripDetailPage extends StatelessWidget {
@@ -71,6 +72,12 @@ class TripDetailPage extends StatelessWidget {
             Icons.map,
             'Itinerary',
             ItineraryPage(trip: trip),
+          ),
+          _menuTile(
+            context,
+            Icons.payments,
+            'Expenses',
+            ExpensePage(trip: trip),
           ),
         ],
       ),
